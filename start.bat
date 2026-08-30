@@ -1,0 +1,3 @@
+@echo off
+echo Starting SIH 2026 Intelligence Dashboard...
+start sih_dashboard\index.html

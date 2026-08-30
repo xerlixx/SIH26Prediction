@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIH 2026 Strategic Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-header">
+            <div class="logo">
+                <h1>SIH 2026 <span class="highlight">Intelligence</span></h1>
+                <p>Strategic Decision Support System</p>
+            </div>
+            <div class="kpi-container">
+                <div class="kpi-card">
+                    <span class="kpi-label">Total Analyzed</span>
+                    <span class="kpi-value" id="kpi-total">-</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-label">Avg Predictions</span>
+                    <span class="kpi-value" id="kpi-avg">-</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Sidebar / Filters -->
+            <aside class="sidebar glass-panel">
+                <h2>Filters</h2>
+                
+                <div class="filter-group">
+                    <label for="search-input">Search Keywords</label>
+                    <input type="text" id="search-input" placeholder="e.g. MDoNER, Blockchain...">
+                </div>
+
+                <div class="filter-group">
+                    <label for="theme-filter">Theme</label>
+                    <select id="theme-filter">
+                        <option value="All">All Themes</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="category-filter">Category</label>
+                    <select id="category-filter">
+                        <option value="All">All Categories</option>
+                        <option value="Software">Software</option>
+                        <option value="Hardware">Hardware</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sort-select">Sort By</label>
+                    <select id="sort-select">
+                        <option value="sfi-desc">Highest Strategic Fit (SFI)</option>
+                        <option value="sub-asc">Lowest Submissions</option>
+                        <option value="sub-desc">Highest Submissions</option>
+                    </select>
+                </div>
+
+                <div class="filter-summary">
+                    Showing <span id="showing-count">0</span> results
+                </div>
+            </aside>
+
+            <!-- Grid Display -->
+            <section class="grid-container" id="card-grid">
+                <!-- Cards will be injected here by JS -->
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Deep Dive -->
+    <div id="ps-modal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <button class="close-btn" id="modal-close">&times;</button>
+            <div class="modal-header">
+                <span class="tag tag-theme" id="modal-theme">Theme</span>
+                <h2 id="modal-title">PS Title</h2>
+                <h3 id="modal-org">Organization</h3>
+            </div>
+            
+            <div class="modal-body">
+                <div class="metric-row">
+                    <div class="metric-box box-primary">
+                        <h4>Predicted Submissions</h4>
+                        <div class="val" id="modal-pred">150</div>
+                        <div class="subtext" id="modal-ci">CI: 120 - 180</div>
+                    </div>
+                    <div class="metric-box box-secondary">
+                        <h4>Strategic Fit Index</h4>
+                        <div class="val" id="modal-sfi">1.45</div>
+                        <div class="subtext">Master Rank Score</div>
+                    </div>
+                </div>
+
+                <div class="progress-section">
+                    <h4>Component Analysis</h4>
+                    <div class="progress-bar-container">
+                        <div class="progress-label"><span>Competition Profile</span><span id="label-comp"></span></div>
+                        <div class="progress-track"><div class="progress-fill fill-cyan" id="bar-comp"></div></div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-label"><span>Build Feasibility</span><span id="label-feas"></span></div>
+                        <div class="progress-track"><div class="progress-fill fill-purple" id="bar-feas"></div></div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-label"><span>Team Fit</span><span id="label-fit"></span></div>
+                        <div class="progress-track"><div class="progress-fill fill-pink" id="bar-fit"></div></div>
+                    </div>
+                </div>
+
+                <div class="rationale-section">
+                    <h4>Strategic Rationale</h4>
+                    <p id="modal-rationale">Rationale text...</p>
+                </div>
+                
+                <div class="rationale-section warning">
+                    <h4>Disclosure Notes</h4>
+                    <p id="modal-notes">Notes...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

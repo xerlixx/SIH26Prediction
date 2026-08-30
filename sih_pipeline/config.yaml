@@ -1,0 +1,27 @@
+track: "software"          # "software" | "hardware" | "both"
+page_size_candidates: [10, 20, 25]
+team_skills:
+  - "mobile app development"
+  - "cloud / DevOps"
+  - "basic ML / data pipelines"
+weak_areas:
+  - "embedded firmware"
+  - "formal verification"
+sfi_weights:
+  competition: 0.5
+  feasibility: 0.3
+  team_fit: 0.2
+optuna_trials_per_model: 50
+random_seeds: [0, 1, 2, 3, 4]
+monitoring:
+  deadline_date: "2026-09-30"   # fill in actual SIH 2026 submission deadline
+  safe_threshold: 150
+  danger_threshold: 300
+feasibility_weights:
+  math: 0.25
+  proof: 0.25
+  hardware: 0.25
+  isro_drdo: 0.25
+embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+embedding_pca_dims: 16
+embedding_umap_dims: 16
